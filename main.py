@@ -28,6 +28,11 @@ def check_rule(rule):
         raise ValueError("rule is %d chars, over the %d limit" % (len(rule), MAX_CHARS))
     if rule != rule.strip():
         raise ValueError("rule must not start or end with whitespace")
+    # Exactly one sentence: one terminal mark at the end, none inside.
+    if not rule.endswith("."):
+        raise ValueError("rule must end with a period")
+    if rule[:-1].count(".") != 0:
+        raise ValueError("rule must be exactly one sentence")
     return rule
 
 
