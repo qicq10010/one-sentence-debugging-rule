@@ -6,9 +6,9 @@
 
 The One-Sentence Debugging Rule: when a test passes alone but fails in the suite, replay the failing order and halve the tests before it, keeping each cut only if the failure survives.
 
-The entry sentence (151 characters):
+The entry sentence (171 characters):
 
-> When a test passes alone but fails in the suite, replay the failing order and halve the tests before it, keeping each cut only if the failure survives.
+> Reproduce the bug first, then change one thing at a time and predict the result before each run, so a wrong prediction points at the broken assumption instead of the code.
 
 ## Run it
 

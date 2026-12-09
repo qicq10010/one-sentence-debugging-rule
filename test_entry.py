@@ -14,7 +14,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 MAIN = HERE / "main.py"
 
-EXPECTED = "When a test passes alone but fails in the suite, replay the failing order and halve the tests before it, keeping each cut only if the failure survives."
+EXPECTED = "Reproduce the bug first, then change one thing at a time and predict the result before each run, so a wrong prediction points at the broken assumption instead of the code."
 
 
 def run_once(out_dir):

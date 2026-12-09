@@ -3,17 +3,17 @@
 Writes one debugging rule (at most 200 characters) to
 ``/output/entry.txt`` for make.fun's program/v1 harness.
 
-The rule names a real trap — a test that passes alone but fails in
-the suite — and hands over a concrete move: replay the failing order,
-then bisect the tests before it, keeping a cut only while the failure
-survives.
+The rule names the real trap — guessing at the code instead of the
+assumption behind it — and hands over a concrete loop: reproduce first,
+change one thing at a time, and predict each run so a wrong prediction
+points at the broken assumption.
 """
 
 import os
 import sys
 
-# The entry: exactly one sentence, 151 characters, no trailing newline.
-RULE = "When a test passes alone but fails in the suite, replay the failing order and halve the tests before it, keeping each cut only if the failure survives."
+# The entry: exactly one sentence, 171 characters, no trailing newline.
+RULE = "Reproduce the bug first, then change one thing at a time and predict the result before each run, so a wrong prediction points at the broken assumption instead of the code."
 
 MAX_CHARS = 200
 
@@ -41,8 +41,13 @@ def write_entry(out_dir):
     rule = check_rule(RULE)
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
+    data = rule.encode("utf-8")
     with open(path, "wb") as f:
-        f.write(rule.encode("utf-8"))
+        f.write(data)
+    # Read back and confirm exactly what was written, byte for byte.
+    with open(path, "rb") as f:
+        if f.read() != data:
+            raise IOError("entry.txt does not match the validated rule")
     return path
 
 
